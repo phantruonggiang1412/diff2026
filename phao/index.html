@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><title>Pháo hoa DIFF 2026</title><style>
+@font-face{font-family:"Space Grotesk";src:url(font.woff2) format("woff2");font-weight:300 700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:#000;color:#fff;font-family:"Space Grotesk",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{background:none;border:0;color:#c8c8c8;font:inherit;cursor:pointer}button:active{opacity:.6}button:focus-visible{outline:2px solid #fc7f58}
+video{-webkit-mask-image:radial-gradient(circle,#000 62%,transparent 71%);mask-image:radial-gradient(circle,#000 62%,transparent 71%);object-fit:contain}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2.6}h1{font-weight:400;line-height:1.1}#e{font-weight:300;line-height:1.1}dt{font-weight:400}dd{color:#a9a9a9;font-weight:300;text-wrap:balance}
+#s.ask{color:#000;background:#ffbc6e}
+/* điện thoại cầm dọc */
+@media(orientation:portrait){.art{position:fixed;inset:0;max-width:640px;margin:auto;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 24px max(14px,env(safe-area-inset-bottom))}
+#s{align-self:flex-end;height:44px;padding:0 14px;margin-right:-14px;font-size:16px}#s.ask{margin-right:0}
+video{flex:1 1 0;min-height:0;width:calc(100% + 32px);margin:0 -16px}
+.hd{display:grid;grid-template-columns:56px 1fr;column-gap:14px;align-items:center;margin:8px 0 14px}.hd img{width:56px;height:56px;grid-row:1/3}h1{font-size:28px;align-self:end}#e{font-size:20px;align-self:start}
+.row{display:grid;grid-template-columns:104px 1fr;gap:8px;padding:11px 0;border-bottom:1px solid #6a6a6a;font-size:15px;line-height:1.35}
+.nav{display:flex;justify-content:space-between;align-items:center;margin:8px -8px 0;font-size:15px;color:#a9a9a9}.nav button{width:56px;height:48px}.nav svg{width:30px;height:30px;margin:auto}}
+/* điện thoại xoay ngang và máy tính: đúng bố cục của trang chính */
+@media(orientation:landscape){.art{position:absolute;left:50%;top:50%;width:1936px;height:1084px;transform:translate(-50%,-50%) scale(var(--ms,.5))}
+video{position:absolute;left:880px;top:62px;width:960px;height:960px}.hd img{position:absolute;left:126px;top:115px;width:112px;height:112px}h1{position:absolute;left:262px;top:112px;font-size:58px;white-space:nowrap}#e{position:absolute;left:262px;top:176px;font-size:46px}
+dl{position:absolute;left:132px;top:736px;width:716px}.row{display:grid;grid-template-columns:222px 1fr;height:90px;align-items:center;border-bottom:1px solid #8a8a8a;font-size:27px;white-space:nowrap}
+#s{z-index:2;position:absolute;right:60px;top:40px;height:88px;padding:0 28px;font-size:34px}.nav{position:absolute;right:40px;bottom:30px;display:flex;align-items:center;font-size:28px;color:#a9a9a9}.nav button{width:110px;height:100px}.nav svg{width:52px;height:52px;margin:auto}}
+</style></head><body><main class="art"><button id="s">Tắt tiếng</button><video id="v" playsinline webkit-playsinline loop preload="auto"></video><div class="hd"><img id="i" alt=""><h1 id="n"></h1><p id="e"></p></div><dl><div class="row"><dt>Hiệu ứng</dt><dd id="d1"></dd></div><div class="row"><dt>Chuyển động</dt><dd id="d2"></dd></div><div class="row"><dt>Âm thanh</dt><dd id="d3"></dd></div></dl><div class="nav"><button id="p" aria-label="Loại trước"><svg viewBox="0 0 40 40"><path d="M35 20H6M17 9L6 20l11 11"/></svg></button><span id="c"></span><button id="q" aria-label="Loại tiếp theo"><svg viewBox="0 0 40 40"><path d="M5 20h29M23 9l11 11-11 11"/></svg></button></div></main><script>
+const FW=[["Pháo hoa cúc", "Chrysanthemum", "Các tia dài để lại vệt sáng mịn", "Bung tròn đều rồi rủ nhẹ xuống", "Bùm trầm - xào xạc nhẹ"], ["Pháo nhụy hoa", "Pistil", "Lõi vàng đậm giữa vòng tia trắng", "Hai lớp cùng nở, lõi giữ sáng ở tâm", "Bùm kép - vang ngắn"], ["Pháo hoa mẫu đơn", "Peony", "Khối cầu tròn từ các điểm sáng", "Nở nhanh thành cầu rồi tắt dần", "Bùm tròn - gọn"], ["Pháo liễu rủ", "Willow", "Các dải sáng vàng dài như cành liễu", "Tỏa ra rồi rủ chậm xuống", "Bùm trầm - rì rào kéo dài"], ["Phản lực xoáy tròn", "Spinner", "Lõi lửa xoáy, tia vàng văng quanh", "Xoay tròn rồi phóng vút lên cao", "Rít xoáy - vút cao"], ["Sao chổi tung hoành", "Comet", "Đầu sáng kéo theo đuôi dài", "Bắn xòe hình quạt từ mặt đất", "Vút - xoẹt liên tiếp"], ["Pháo ngọc trai", "Pearl", "Các hạt sáng tròn như chuỗi ngọc", "Bắn một tia, nổ thành chùm hạt tròn", "Vút - bụp - ting nhẹ"], ["Pháo tổ ong", "Honeycomb", "Nhiều chùm nhỏ xếp quanh như tổ ong", "Nổ lần một rồi tách thành cụm nhỏ", "Bụp - lách tách dồn dập"], ["Pháo lá cọ", "Palm", "Ít tia, thân dày và sáng như tàu lá", "Vươn rộng rồi cong xuống ở đầu tia", "Bùm lớn - vang dày"]];
+const $=i=>document.getElementById(i),v=$('v'),s=$('s');let cur=0,want=true,ask=false;
+const fit=()=>document.documentElement.style.setProperty('--ms',Math.min(innerWidth/1936,innerHeight/1084));fit();addEventListener('resize',fit);
+const label=()=>{s.textContent=ask?(v.paused?'Chạm để xem':'Chạm để bật tiếng'):v.muted?'Bật tiếng':'Tắt tiếng';s.classList.toggle('ask',ask)};
+/* thử phát có tiếng; điện thoại chặn thì phát im lặng và mời chạm */
+const run=()=>{v.muted=!want;const k=cur;v.play().then(()=>{ask=false;label()},()=>{if(k!==cur)return;v.muted=true;ask=want;v.play().then(label,()=>{if(k===cur){ask=true;label()}})})};
+const show=i=>{cur=(i+9)%9;const f=FW[cur];$('i').src=(cur+1)+'.webp';$('n').textContent=f[0];$('e').textContent=f[1];$('d1').textContent=f[2];$('d2').textContent=f[3];$('d3').textContent=f[4];$('c').textContent=(cur+1)+' / 9';document.title=f[0]+' - DIFF 2026';try{history.replaceState(null,'','?'+(cur+1))}catch(e){}v.src=(cur+1)+'.mp4';run()};
+const unlock=()=>{ask=false;want=true;v.muted=false;v.currentTime=0;v.play().then(label,label)};
+s.onclick=e=>{e.stopPropagation();if(ask)return unlock();want=v.muted;v.muted=!want;label()};
+$('p').onclick=e=>{e.stopPropagation();if(ask)want=true;show(cur-1)};$('q').onclick=e=>{e.stopPropagation();if(ask)want=true;show(cur+1)};
+let x0=null,sw=0;addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60){sw=Date.now();show(cur+(d<0?1:-1))}},{passive:true});
+document.addEventListener('click',()=>{if(Date.now()-sw<400)return;if(ask)unlock();else v.paused?v.play():0});
+document.addEventListener('visibilitychange',()=>{document.hidden?v.pause():run()});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+const m=location.search.match(/^\?([1-9])(?!\d)/);show(m?m[1]-1:0);
+</script></body></html>
